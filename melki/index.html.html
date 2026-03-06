@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MELKI SHOP - متجر المنتجات الرقمية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#0a0a1a;color:#fff;direction:rtl}
+:root{--gold:#f0a500;--blue:#1a1a3e;--card:#12122a;--accent:#7c3aed}
+nav{background:linear-gradient(135deg,#1a1a3e,#0d0d2b);padding:15px 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:100}
+.logo{font-size:24px;font-weight:900;color:var(--gold);letter-spacing:2px}
+.nav-btns{display:flex;gap:10px;align-items:center}
+.btn{padding:8px 18px;border:none;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:600;font-size:14px;transition:.3s}
+.btn-gold{background:var(--gold);color:#000}
+.btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.btn-red{background:#e53e3e;color:#fff}
+.btn-green{background:#38a169;color:#fff}
+.btn-blue{background:#3182ce;color:#fff}
+.btn:hover{transform:scale(1.05);opacity:.9}
+.hero{background:linear-gradient(135deg,#1a1a3e 0%,#7c3aed 50%,#0a0a1a 100%);padding:60px 30px;text-align:center}
+.hero h1{font-size:42px;font-weight:900;color:var(--gold);text-shadow:0 0 20px rgba(240,165,0,.5)}
+.hero p{font-size:18px;color:#ccc;margin-top:10px}
+.search-bar{padding:20px 30px;background:#0d0d2b}
+.search-bar input{width:100%;padding:12px 20px;background:#1a1a3e;border:2px solid #333;border-radius:10px;color:#fff;font-size:16px;font-family:'Cairo',sans-serif}
+.search-bar input:focus{outline:none;border-color:var(--gold)}
+.cats{display:flex;gap:10px;padding:10px 30px;flex-wrap:wrap;background:#0d0d2b}
+.cat-btn{padding:8px 18px;border-radius:20px;border:2px solid #333;background:transparent;color:#ccc;cursor:pointer;font-family:'Cairo',sans-serif;transition:.3s}
+.cat-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(240,165,0,.1)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:30px;max-width:1400px;margin:0 auto}
+.product-card{background:var(--card);border-radius:15px;overflow:hidden;border:1px solid #222;transition:.3s;position:relative}
+.product-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.product-img{height:160px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a3e,#0d0d2b);overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.product-img img:hover{transform:scale(1.05)}
+.product-img .emoji-icon{font-size:60px}
+.product-info{padding:15px}
+.product-name{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px}
+.product-cat{font-size:12px;color:var(--gold);margin-bottom:8px}
+.product-price{font-size:18px;font-weight:900;color:var(--gold)}
+.product-price-alt{font-size:12px;color:#888;margin-top:2px}
+.product-actions{display:flex;gap:8px;margin-top:12px}
+.product-actions .btn{flex:1;font-size:12px;padding:8px}
+.unavailable{opacity:.5;pointer-events:none}
+.unavailable::after{content:'غير متاح';position:absolute;top:10px;right:10px;background:#e53e3e;color:#fff;padding:4px 10px;border-radius:6px;font-size:11px}
+.cart-panel{position:fixed;left:0;top:0;height:100%;width:350px;background:#1a1a3e;transform:translateX(-100%);transition:.3s;z-index:200;overflow-y:auto;padding:20px}
+.cart-panel.open{transform:translateX(0)}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:199;display:none}
+.cart-overlay.open{display:block}
+.cart-title{font-size:20px;font-weight:900;color:var(--gold);margin-bottom:20px;display:flex;justify-content:space-between}
+.cart-item{background:#12122a;border-radius:10px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.cart-item-icon{font-size:28px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cart-item-icon img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:14px;font-weight:600}
+.cart-item-price{font-size:13px;color:var(--gold)}
+.cart-total{background:#12122a;border-radius:10px;padding:15px;margin-top:15px;border:1px solid var(--gold)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#1a1a3e;border-radius:15px;padding:30px;width:90%;max-width:500px;border:1px solid var(--gold);max-height:90vh;overflow-y:auto}
+.modal h2{color:var(--gold);font-size:20px;margin-bottom:20px;text-align:center}
+.form-group{margin-bottom:15px}
+.form-group label{display:block;color:#ccc;margin-bottom:6px;font-size:14px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;background:#0d0d2b;border:1px solid #444;border-radius:8px;color:#fff;font-family:'Cairo',sans-serif;font-size:14px}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--gold)}
+
+/* ===== بطاقة المحفظة ===== */
+.wallet-card{background:#12122a;border-radius:10px;padding:15px;margin-bottom:10px;border:2px solid #333;cursor:pointer;transition:.3s}
+.wallet-card:hover{border-color:var(--gold);background:#1a2035}
+.wallet-card.selected{border-color:var(--gold);background:#1a2035;box-shadow:0 0 0 3px rgba(240,165,0,.2)}
+.wallet-card h4{color:#fff;margin-bottom:4px;font-size:14px}
+.wallet-card .wallet-addr{color:var(--gold);font-size:13px;font-family:monospace;word-break:break-all;margin-bottom:4px}
+.wallet-card .wallet-owner{font-size:11px;color:#888}
+
+/* ===== أزرار رابط الدفع المباشر ===== */
+.pay-link-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:9px 14px;border-radius:8px;border:none;
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;
+  cursor:pointer;transition:.3s;margin-top:8px;
+}
+.pay-link-btn.dzd{
+  background:linear-gradient(135deg,rgba(240,165,0,.25),rgba(240,165,0,.1));
+  border:1px solid rgba(240,165,0,.6);color:var(--gold);
+}
+.pay-link-btn.usd{
+  background:linear-gradient(135deg,rgba(56,161,105,.25),rgba(56,161,105,.1));
+  border:1px solid rgba(56,161,105,.6);color:#68d391;
+}
+.pay-link-btn:hover{transform:scale(1.02);filter:brightness(1.2)}
+.pay-link-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ===== شريط العداد التنازلي ===== */
+.redirect-banner{
+  background:linear-gradient(135deg,#0d1f1a,#0a1a10);
+  border:1px solid #38a169;border-radius:10px;
+  padding:14px 16px;margin-bottom:14px;
+  display:flex;align-items:center;gap:12px;
+  animation:fadeInDown .4s ease;
+}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.redirect-banner .rb-icon{font-size:26px;flex-shrink:0}
+.redirect-banner .rb-text{flex:1}
+.redirect-banner .rb-title{color:#68d391;font-weight:700;font-size:14px}
+.redirect-banner .rb-sub{color:#888;font-size:12px;margin-top:3px}
+.countdown-circle{
+  width:44px;height:44px;border-radius:50%;
+  border:3px solid #38a169;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;font-weight:900;color:#68d391;transition:all .3s;
+}
+.countdown-circle.done{border-color:var(--gold);color:var(--gold)}
+
+/* ===== تمييز حقل رقم العملية ===== */
+.txref-highlight{
+  border-color:var(--gold) !important;
+  box-shadow:0 0 0 3px rgba(240,165,0,.25) !important;
+  animation:pulse-border 1.5s ease infinite;
+}
+@keyframes pulse-border{
+  0%,100%{box-shadow:0 0 0 3px rgba(240,165,0,.25)}
+  50%{box-shadow:0 0 0 6px rgba(240,165,0,.1)}
+}
+
+.toast{position:fixed;bottom:20px;right:20px;background:#38a169;color:#fff;padding:12px 20px;border-radius:10px;font-family:'Cairo',sans-serif;font-weight:600;z-index:999;transform:translateY(100px);transition:.3s;max-width:300px}
+.toast.show{transform:translateY(0)}
+.toast.error{background:#e53e3e}
+.toast.info{background:#3182ce}
+footer{background:#0d0d2b;padding:30px;text-align:center;border-top:1px solid #333;color:#666;margin-top:40px}
+.badge-cart{position:absolute;top:-5px;left:-5px;background:var(--gold);color:#000;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.relative{position:relative;display:inline-block}
+</style>
+</head>
+<body>
+
+<!-- =================== NAV =================== -->
+<nav>
+  <div class="logo"><i class="fas fa-store"></i> MELKI SHOP</div>
+  <div class="nav-btns">
+    <select id="curSel" onchange="setCur(this.value)"
+      style="background:#1a1a3e;border:1px solid var(--gold);color:var(--gold);padding:7px 12px;border-radius:8px;font-family:'Cairo',sans-serif;font-weight:600;cursor:pointer">
+      <option value="DZD">🇩🇿 دج</option>
+      <option value="USD">🇺🇸 $</option>
+    </select>
+    <div class="relative">
+      <button class="btn btn-outline" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i> السلة
+      </button>
+      <span class="badge-cart" id="cartBadge">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- =================== HERO =================== -->
+<div class="hero">
+  <h1><i class="fas fa-bolt"></i> MELKI SHOP</h1>
+  <p>متجرك الأول للمنتجات الرقمية وشحن الألعاب والتطبيقات</p>
+</div>
+
+<!-- =================== SEARCH =================== -->
+<div class="search-bar">
+  <input type="text" id="searchInp" placeholder="🔍 ابحث عن منتج..." oninput="renderProducts()">
+</div>
+
+<!-- =================== CATEGORIES =================== -->
+<div class="cats" id="catsBar"></div>
+
+<!-- =================== PRODUCTS =================== -->
+<div class="products-grid" id="productsGrid"></div>
+
+<!-- =================== CART =================== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-title">
+    <span><i class="fas fa-shopping-cart"></i> سلة الشراء</span>
+    <button class="btn btn-red" style="padding:5px 12px" onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div id="cartTotal"></div>
+</div>
+
+<!-- =================== MODAL: BUY =================== -->
+<div class="modal-overlay" id="buyModal">
+  <div class="modal">
+    <h2 id="buyModalTitle">شراء المنتج</h2>
+    <div id="buyModalBody"></div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-gold" style="flex:1" onclick="proceedCheckout()">
+        <i class="fas fa-arrow-left"></i> متابعة الدفع
+      </button>
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('buyModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== MODAL: CHECKOUT =================== -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <h2><i class="fas fa-credit-card"></i> إتمام الدفع</h2>
+    <div id="checkoutBody"></div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn btn-green" style="flex:1" onclick="confirmOrder()">
+        <i class="fas fa-check"></i> تأكيد الطلب
+      </button>
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('checkoutModal')">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- =================== MODAL: ORDER DONE =================== -->
+<div class="modal-overlay" id="orderDoneModal">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:60px;margin-bottom:15px">✅</div>
+    <h2 style="color:#38a169">تم استلام طلبك!</h2>
+    <div id="orderDoneBody"></div>
+    <button class="btn btn-gold" style="margin-top:20px;width:100%" onclick="closeModal('orderDoneModal')">حسناً</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p>© 2024 MELKI SHOP - جميع الحقوق محفوظة</p>
+  <p style="margin-top:5px;font-size:13px">للدعم الفني تواصل معنا عبر المتجر</p>
+</footer>
+
+<!-- =================== SCRIPT =================== -->
+<script>
+const LS_KEY = 'melki_shop_data';
+
+/* ============================================================
+   البيانات الافتراضية
+============================================================ */
+function defaultCategories() {
+  return [
+    {id:'cat_games',         key:'games',         name:'ألعاب',    icon:'🎮'},
+    {id:'cat_subscriptions', key:'subscriptions', name:'اشتراكات', icon:'📺'},
+    {id:'cat_cards',         key:'cards',         name:'بطاقات',   icon:'🃏'},
+    {id:'cat_apps',          key:'apps',          name:'تطبيقات',  icon:'📱'},
+    {id:'cat_other',         key:'other',         name:'أخرى',     icon:'📦'},
+  ];
+}
+
+function defaultData() {
+  return {
+    adminUser:'admin', adminPass:'melki2024',
+    categories: defaultCategories(),
+    products:[
+      {id:'p1',name:'شحن PUBG Mobile - 60 UC',  cat:'games',        priceDZD:290, priceUSD:1.00, icon:'🎮',imgType:'emoji',imgData:null,desc:'شحن فوري لـ 60 UC', available:true,payLinkDZD:'',payLinkUSD:''},
+      {id:'p2',name:'شحن PUBG Mobile - 325 UC', cat:'games',        priceDZD:1450,priceUSD:5.00, icon:'🎮',imgType:'emoji',imgData:null,desc:'شحن فوري لـ 325 UC',available:true,payLinkDZD:'',payLinkUSD:''},
+      {id:'p3',name:'شحن Free Fire - 100 ماسة',cat:'games',        priceDZD:350, priceUSD:1.20, icon:'💎',imgType:'emoji',imgData:null,desc:'شحن 100 ماسة',       available:true,payLinkDZD:'',payLinkUSD:''},
+      {id:'p4',name:'شحن Free Fire - 520 ماسة',cat:'games',        priceDZD:1600,priceUSD:5.50, icon:'💎',imgType:'emoji',imgData:null,desc:'شحن 520 ماسة',       available:true,payLinkDZD:'',payLinkUSD:''},
+      {id:'p5',name:'اشتراك Netflix - شهر',     cat:'subscriptions',priceDZD:1200,priceUSD:4.00, icon:'📺',imgType:'emoji',imgData:null,desc:'اشتراك Netflix شهر', available:true,payLinkDZD:'',payLinkUSD:''},
+      {id:'p6',name:'اشتراك Spotify - شهر',     cat:'subscriptions',priceDZD:600, priceUSD:2.00, icon:'🎵',imgType:'emoji',imgData:null,desc:'Spotify Premium',    available:true,payLinkDZD:'',payLinkUSD:''},
+      {id:'p7',name:'بطاقة Google Play - 10$', cat:'cards',        priceDZD:3200,priceUSD:10.00,icon:'🃏',imgType:'emoji',imgData:null,desc:'بطاقة Google Play',   available:true,payLinkDZD:'',payLinkUSD:''},
+      {id:'p8',name:'بطاقة iTunes - 15$',       cat:'cards',        priceDZD:4500,priceUSD:15.00,icon:'🍎',imgType:'emoji',imgData:null,desc:'بطاقة iTunes 15$',   available:true,payLinkDZD:'',payLinkUSD:''},
+    ],
+    wallets:[
+      {id:'w1',name:'بريد الجزائر CCP',type:'ccp',      address:'0079999001234567',    owner:'MELKI SHOP',active:true},
+      {id:'w2',name:'BaridiMob',        type:'baridimob',address:'0799999001234567',     owner:'MELKI SHOP',active:true},
+      {id:'w3',name:'PayPal',           type:'paypal',   address:'melkishop@paypal.com',owner:'MELKI SHOP',active:true},
+    ],
+    orders:[], payments:[]
+  };
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const d   = JSON.parse(raw);
+      const def = defaultData();
+      if (d.products) {
+        d.products = d.products.map(p => ({
+          imgData:null, imgType:'emoji', priceUSD:0,
+          payLinkDZD:'', payLinkUSD:'',
+          ...p
+        }));
+      }
+      if (!d.categories||!Array.isArray(d.categories)||d.categories.length===0) {
+        d.categories = def.categories;
+      }
+      return Object.assign(def, d);
+    }
+  } catch(e) {}
+  return defaultData();
+}
+
+function saveData() { localStorage.setItem(LS_KEY, JSON.stringify(D)); }
+
+/* ============================================================
+   الحالة العامة
+============================================================ */
+let D                         = loadData();
+let cart                      = [];
+let selectedProductForBuy     = null;
+let selectedWalletForCheckout = null;
+let checkoutItems             = [];
+let activeCur                 = 'DZD';
+let activeCat                 = 'all';
+let countdownTimer            = null;
+
+window.onload = function() {
+  D = loadData();
+  activeCur = 'DZD';
+  document.getElementById('curSel').value = activeCur;
+  renderCats();
+  renderProducts();
+  updateCartUI();
+};
+
+/* ============================================================
+   العملة
+============================================================ */
+function setCur(v) {
+  activeCur = v;
+  renderProducts();
+  updateCartUI();
+}
+
+function fmt(p) {
+  return activeCur === 'USD'
+    ? '$' + parseFloat(p.priceUSD || 0).toFixed(2)
+    : (p.priceDZD || 0).toLocaleString() + ' دج';
+}
+
+function fmtAlt(p) {
+  return activeCur === 'USD'
+    ? (p.priceDZD || 0).toLocaleString() + ' دج'
+    : '$' + parseFloat(p.priceUSD || 0).toFixed(2);
+}
+
+function cartTotal() {
+  return cart.reduce((s, x) =>
+    activeCur === 'USD'
+      ? s + parseFloat(x.priceUSD || 0) * x.qty
+      : s + (x.priceDZD || 0) * x.qty
+  , 0);
+}
+
+/* ============================================================
+   الفئات
+============================================================ */
+function renderCats() {
+  D = loadData();
+  const usedKeys = [...new Set(D.products.map(p => p.cat))];
+  const cats     = D.categories.filter(c => usedKeys.includes(c.key));
+
+  document.getElementById('catsBar').innerHTML =
+    `<button class="cat-btn${activeCat === 'all' ? ' active' : ''}" onclick="setcat('all')">🏷️ الكل</button>` +
+    cats.map(c =>
+      `<button class="cat-btn${activeCat === c.key ? ' active' : ''}" onclick="setcat('${c.key}')">
+         ${c.icon} ${c.name}
+       </button>`
+    ).join('');
+}
+
+function setcat(c) {
+  activeCat = c;
+  renderCats();
+  renderProducts();
+}
+
+/* ============================================================
+   المنتجات
+============================================================ */
+function getProductThumbHTML(p, size = 60) {
+  if (p.imgType === 'image' && p.imgData)
+    return `<img src="${p.imgData}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover">`;
+  return `<span class="emoji-icon" style="font-size:${size}px">${p.icon || '📦'}</span>`;
+}
+
+function renderProducts() {
+  D = loadData();
+  const search = document.getElementById('searchInp').value.toLowerCase();
+  const prods  = D.products.filter(p => {
+    const matchCat    = activeCat === 'all' || p.cat === activeCat;
+    const matchSearch = p.name.toLowerCase().includes(search) || (p.desc || '').toLowerCase().includes(search);
+    return matchCat && matchSearch;
+  });
+
+  const getCatLabel = key => {
+    const c = D.categories.find(x => x.key === key);
+    return c ? `${c.icon} ${c.name}` : key;
+  };
+
+  document.getElementById('productsGrid').innerHTML = prods.length === 0
+    ? '<p style="color:#888;padding:40px;grid-column:1/-1;text-align:center;font-size:18px">لا توجد منتجات</p>'
+    : prods.map(p => `
+        <div class="product-card${p.available ? '' : ' unavailable'}">
+          <div class="product-img">${getProductThumbHTML(p)}</div>
+          <div class="product-info">
+            <div class="product-cat">${getCatLabel(p.cat)}</div>
+            <div class="product-name">${p.name}</div>
+            <div style="font-size:12px;color:#888;margin-bottom:8px">${p.desc || ''}</div>
+            <div class="product-price">${fmt(p)}</div>
+            <div class="product-price-alt">${fmtAlt(p)}</div>
+            <div class="product-actions">
+              <button class="btn btn-gold" onclick="openBuy('${p.id}')">
+                <i class="fas fa-bolt"></i> اشتري الآن
+              </button>
+              <button class="btn btn-outline" onclick="addToCart('${p.id}')">
+                <i class="fas fa-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>`
+    ).join('');
+}
+
+/* ============================================================
+   السلة
+============================================================ */
+function addToCart(pid) {
+  const p = D.products.find(x => x.id === pid);
+  if (!p || !p.available) return;
+  const ex = cart.find(x => x.id === pid);
+  if (ex) ex.qty++;
+  else cart.push({
+    id:pid, name:p.name, priceDZD:p.priceDZD, priceUSD:p.priceUSD,
+    icon:p.icon, imgType:p.imgType, imgData:p.imgData,
+    payLinkDZD:p.payLinkDZD||'', payLinkUSD:p.payLinkUSD||'',
+    qty:1
+  });
+  updateCartUI();
+  showToast('✅ تمت الإضافة إلى السلة');
+}
+
+function removeFromCart(pid) {
+  cart = cart.filter(x => x.id !== pid);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const total      = cartTotal();
+  const totalLabel = activeCur === 'USD'
+    ? '$' + total.toFixed(2)
+    : total.toLocaleString() + ' دج';
+
+  document.getElementById('cartBadge').textContent = cart.reduce((s, x) => s + x.qty, 0);
+
+  document.getElementById('cartItems').innerHTML = cart.length === 0
+    ? '<p style="color:#888;text-align:center;padding:20px">السلة فارغة</p>'
+    : cart.map(x => {
+        const linePrice = activeCur === 'USD'
+          ? '$' + (parseFloat(x.priceUSD || 0) * x.qty).toFixed(2)
+          : ((x.priceDZD || 0) * x.qty).toLocaleString() + ' دج';
+        const thumb = x.imgType === 'image' && x.imgData
+          ? `<img src="${x.imgData}" style="width:40px;height:40px;border-radius:8px;object-fit:cover">`
+          : `<span style="font-size:28px">${x.icon || '📦'}</span>`;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-icon">${thumb}</div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">${x.name}</div>
+              <div class="cart-item-price">${linePrice} × ${x.qty}</div>
+            </div>
+            <button class="btn btn-red" style="padding:4px 8px;font-size:12px"
+                    onclick="removeFromCart('${x.id}')">✕</button>
+          </div>`;
+      }).join('');
+
+  document.getElementById('cartTotal').innerHTML = cart.length > 0 ? `
+    <div class="cart-total">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+        <span>المجموع:</span>
+        <strong style="color:var(--gold)">${totalLabel}</strong>
+      </div>
+      <button class="btn btn-gold" style="width:100%" onclick="openCartCheckout()">
+        <i class="fas fa-credit-card"></i> إتمام الدفع
+      </button>
+    </div>` : '';
+}
+
+function toggleCart() {
+  document.getElementById('cartPanel').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+/* ============================================================
+   شراء منتج واحد
+============================================================ */
+function openBuy(pid) {
+  D = loadData();
+  const p = D.products.find(x => x.id === pid);
+  if (!p) return;
+  selectedProductForBuy = p;
+  document.getElementById('buyModalTitle').textContent = p.name;
+
+  const thumbHtml = p.imgType === 'image' && p.imgData
+    ? `<img src="${p.imgData}" style="width:100px;height:100px;border-radius:12px;object-fit:cover;margin-bottom:10px">`
+    : `<div style="font-size:70px;margin-bottom:10px">${p.icon || '📦'}</div>`;
+
+  document.getElementById('buyModalBody').innerHTML = `
+    <div style="text-align:center;margin-bottom:20px">
+      ${thumbHtml}
+      <div style="font-size:22px;font-weight:900;color:var(--gold)">${fmt(p)}</div>
+      <div style="font-size:14px;color:#aaa;margin-top:4px">${fmtAlt(p)}</div>
+      <div style="color:#888;font-size:13px;margin-top:5px">${p.desc || ''}</div>
+    </div>
+    <div class="form-group">
+      <label>معرف اللاعب / البريد الإلكتروني / رقم الحساب</label>
+      <input type="text" id="buyUserID" placeholder="أدخل معرفك هنا..." required>
+    </div>
+    <div class="form-group">
+      <label>ملاحظات إضافية (اختياري)</label>
+      <textarea id="buyNote" rows="2" placeholder="أي تفاصيل إضافية..." style="resize:none"></textarea>
+    </div>`;
+
+  openModal('buyModal');
+}
+
+function proceedCheckout() {
+  const uid = document.getElementById('buyUserID')?.value?.trim();
+  if (!uid) { showToast('⚠️ أدخل معرفك أولاً', 'error'); return; }
+
+  checkoutItems = [{
+    id:          selectedProductForBuy.id,
+    name:        selectedProductForBuy.name,
+    priceDZD:    selectedProductForBuy.priceDZD,
+    priceUSD:    selectedProductForBuy.priceUSD,
+    icon:        selectedProductForBuy.icon,
+    imgType:     selectedProductForBuy.imgType,
+    imgData:     selectedProductForBuy.imgData,
+    payLinkDZD:  selectedProductForBuy.payLinkDZD || '',
+    payLinkUSD:  selectedProductForBuy.payLinkUSD || '',
+    qty:         1,
+    userID:      uid,
+    note:        document.getElementById('buyNote')?.value?.trim() || ''
+  }];
+  closeModal('buyModal');
+  openCheckoutModal();
+}
+
+/* ============================================================
+   دفع السلة
+============================================================ */
+function openCartCheckout() {
+  if (cart.length === 0) { showToast('السلة فارغة', 'error'); return; }
+  D = loadData();
+  checkoutItems = cart.map(x => {
+    const prod = D.products.find(p => p.id === x.id) || {};
+    return {
+      ...x,
+      userID:     '',
+      note:       '',
+      payLinkDZD: prod.payLinkDZD || '',
+      payLinkUSD: prod.payLinkUSD || ''
+    };
+  });
+  toggleCart();
+  openCheckoutModal();
+}
+
+/* ============================================================
+   فتح رابط الدفع + عداد العودة التلقائية
+============================================================ */
+function openPayLink(url) {
+  if (!url) { showToast('⚠️ لا يوجد رابط دفع لهذا المنتج', 'error'); return; }
+
+  // افتح صفحة الدفع في تبويب جديد
+  window.open(url, '_blank');
+
+  // أوقف أي عداد سابق
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+
+  // أزل أي بانر قديم
+  const oldBanner = document.getElementById('redirectBanner');
+  if (oldBanner) oldBanner.remove();
+
+  // أنشئ بانر العداد وأضفه في أعلى checkoutBody
+  const banner       = document.createElement('div');
+  banner.id          = 'redirectBanner';
+  banner.className   = 'redirect-banner';
+  banner.innerHTML   = `
+    <div class="rb-icon">🔗</div>
+    <div class="rb-text">
+      <div class="rb-title">✅ تم فتح صفحة الدفع في تبويب جديد</div>
+      <div class="rb-sub">أكمل الدفع هناك، ثم عد هنا لإدخال رقم العملية</div>
+    </div>
+    <div class="countdown-circle" id="cdNum">5</div>`;
+
+  const body = document.getElementById('checkoutBody');
+  body.insertBefore(banner, body.firstChild);
+
+  let sec = 5;
+  countdownTimer = setInterval(() => {
+    sec--;
+    const cdEl = document.getElementById('cdNum');
+    if (cdEl) cdEl.textContent = sec;
+
+    if (sec <= 0) {
+      clearInterval(countdownTimer);
+      countdownTimer = null;
+
+      // تحديث البانر
+      if (cdEl) {
+        cdEl.textContent = '✓';
+        cdEl.classList.add('done');
+      }
+      const subEl = banner.querySelector('.rb-sub');
+      if (subEl) subEl.textContent = '👆 الآن أدخل رقم العملية في الحقل أدناه';
+
+      // تمييز حقل رقم العملية والتمرير إليه
+      const txField = document.getElementById('coTxRef');
+      if (txField) {
+        txField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        txField.focus();
+        txField.classList.add('txref-highlight');
+        setTimeout(() => txField.classList.remove('txref-highlight'), 4000);
+      }
+    }
+  }, 1000);
+
+  showToast('🔗 تم فتح صفحة الدفع في تبويب جديد', 'info');
+}
+
+/* ============================================================
+   نافذة الدفع (Checkout Modal)
+============================================================ */
+function walletIcon(type) {
+  return { ccp:'🏦', baridimob:'📱', paypal:'💙', visa:'💳', crypto:'₿', other:'💰' }[type] || '💰';
+}
+
+function openCheckoutModal() {
+  D = loadData();
+
+  const totalDZD   = checkoutItems.reduce((s, x) => s + (x.priceDZD || 0) * x.qty, 0);
+  const totalUSD   = checkoutItems.reduce((s, x) => s + parseFloat(x.priceUSD || 0) * x.qty, 0).toFixed(2);
+  const totalLabel = activeCur === 'USD' ? '$' + totalUSD : totalDZD.toLocaleString() + ' دج';
+  const activeWallets = D.wallets.filter(w => w.active);
+
+  // روابط الدفع: إذا كان منتجاً واحداً نأخذ رابطيه،
+  // وإذا كانت سلة متعددة يمكن إخفاء الأزرار (اختياري)
+  const isSingle   = checkoutItems.length === 1;
+  const payLinkDZD = isSingle ? (checkoutItems[0].payLinkDZD || '') : '';
+  const payLinkUSD = isSingle ? (checkoutItems[0].payLinkUSD || '') : '';
+  const hasAnyLink = payLinkDZD || payLinkUSD;
+
+  // بناء HTML للـ Checkout
+  document.getElementById('checkoutBody').innerHTML = `
+
+    <!-- ملخص الطلب -->
+    <div style="background:#12122a;border-radius:10px;padding:15px;margin-bottom:15px">
+      <strong style="color:var(--gold)"><i class="fas fa-list"></i> ملخص الطلب:</strong>
+      ${checkoutItems.map(x => {
+        const lineLabel = activeCur === 'USD'
+          ? '$' + (parseFloat(x.priceUSD || 0) * x.qty).toFixed(2)
+          : ((x.priceDZD || 0) * x.qty).toLocaleString() + ' دج';
+        const thumb = x.imgType === 'image' && x.imgData
+          ? `<img src="${x.imgData}" style="width:24px;height:24px;border-radius:4px;object-fit:cover;vertical-align:middle;margin-left:4px">`
+          : (x.icon || '📦');
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px">
+            <span>${thumb} ${x.name} ×${x.qty}
+              ${x.userID ? `<br><small style="color:#666;font-size:11px">معرف: ${x.userID}</small>` : ''}
+            </span>
+            <span style="color:var(--gold);font-weight:700">${lineLabel}</span>
+          </div>`;
+      }).join('')}
+      <hr style="border-color:#333;margin:10px 0">
+      <div style="display:flex;justify-content:space-between;font-weight:900">
+        <span>المجموع:</span>
+        <span style="color:var(--gold)">${totalLabel}</span>
+      </div>
+    </div>
+
+    <!-- بيانات العميل -->
+    <div class="form-group">
+      <label><i class="fas fa-user"></i> الاسم الكامل</label>
+      <input type="text" id="coName" placeholder="اسمك الكامل" required>
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+      <input type="text" id="coPhone" placeholder="رقم هاتفك" required>
+    </div>
+
+    <!-- روابط الدفع المباشر (تظهر فقط إذا وُجد رابط) -->
+    ${hasAnyLink ? `
+    <div style="background:#0d1a10;border:1px solid #2d5a3d;border-radius:10px;padding:14px;margin-bottom:15px">
+      <div style="color:#68d391;font-weight:700;font-size:13px;margin-bottom:10px">
+        <i class="fas fa-bolt"></i> ادفع مباشرةً عبر الرابط المخصص لهذا المنتج:
+      </div>
+      ${payLinkDZD ? `
+        <button type="button" class="pay-link-btn dzd" onclick="openPayLink('${payLinkDZD}')">
+          <i class="fas fa-external-link-alt"></i>
+          🇩🇿 ادفع بالدينار الجزائري (دج)
+          <span style="font-size:11px;opacity:.8;margin-right:4px">← انقر للدفع</span>
+        </button>` : ''}
+      ${payLinkUSD ? `
+        <button type="button" class="pay-link-btn usd" onclick="openPayLink('${payLinkUSD}')">
+          <i class="fas fa-external-link-alt"></i>
+          🇺🇸 ادفع بالدولار الأمريكي ($)
+          <span style="font-size:11px;opacity:.8;margin-right:4px">← انقر للدفع</span>
+        </button>` : ''}
+      <div style="font-size:11px;color:#555;margin-top:8px;line-height:1.6">
+        <i class="fas fa-info-circle"></i>
+        بعد إتمام الدفع ستعود هنا تلقائياً خلال 5 ثوانٍ لإدخال رقم العملية
+      </div>
+    </div>` : ''}
+
+    <!-- طرق الدفع (محافظ) -->
+    <strong style="color:#ccc;display:block;margin-bottom:10px">
+      <i class="fas fa-wallet"></i> اختر طريقة الدفع:
+    </strong>
+    ${activeWallets.length === 0
+      ? '<p style="color:#e53e3e;margin-bottom:15px">لا توجد محافظ دفع متاحة حالياً</p>'
+      : activeWallets.map(w => `
+          <div class="wallet-card" id="wc_${w.id}" onclick="selectWallet('${w.id}')">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="font-size:26px">${walletIcon(w.type)}</div>
+              <div>
+                <h4>${w.name}</h4>
+                <div class="wallet-addr">${w.address}</div>
+                <div class="wallet-owner">${w.owner}</div>
+              </div>
+            </div>
+          </div>`).join('')
+    }
+
+    <!-- رقم العملية -->
+    <div class="form-group" style="margin-top:15px">
+      <label>
+        <i class="fas fa-hashtag" style="color:var(--gold)"></i>
+        رقم عملية الدفع / الإيصال
+        <span style="color:#e53e3e;margin-right:3px">*</span>
+      </label>
+      <input type="text" id="coTxRef"
+             placeholder="أدخل رقم العملية بعد إتمام الدفع" required
+             style="font-family:monospace;font-size:15px;letter-spacing:1px">
+      <small style="color:#666;font-size:11px">
+        ستجد رقم العملية في إيصال الدفع الذي استلمته
+      </small>
+    </div>`;
+
+  // إعادة تعيين حالة المحفظة المختارة
+  selectedWalletForCheckout = null;
+  openModal('checkoutModal');
+}
+
+function selectWallet(wid) {
+  selectedWalletForCheckout = wid;
+  document.querySelectorAll('.wallet-card').forEach(el => el.classList.remove('selected'));
+  const el = document.getElementById('wc_' + wid);
+  if (el) el.classList.add('selected');
+}
+
+/* ============================================================
+   تأكيد الطلب
+============================================================ */
+function confirmOrder() {
+  const name  = document.getElementById('coName')?.value?.trim();
+  const phone = document.getElementById('coPhone')?.value?.trim();
+  const txRef = document.getElementById('coTxRef')?.value?.trim();
+
+  if (!name)                       { showToast('⚠️ أدخل اسمك الكامل',     'error'); return; }
+  if (!phone)                      { showToast('⚠️ أدخل رقم هاتفك',       'error'); return; }
+  if (!selectedWalletForCheckout)  { showToast('⚠️ اختر طريقة الدفع',     'error'); return; }
+  if (!txRef)                      { showToast('⚠️ أدخل رقم عملية الدفع', 'error'); return; }
+
+  D = loadData();
+
+  const now      = new Date();
+  const orderID  = 'ORD-' + Date.now();
+  const payID    = 'PAY-' + Date.now();
+  const totalDZD = checkoutItems.reduce((s, x) => s + (x.priceDZD || 0) * x.qty, 0);
+  const totalUSD = checkoutItems.reduce((s, x) => s + parseFloat(x.priceUSD || 0) * x.qty, 0).toFixed(2);
+  const wallet   = D.wallets.find(w => w.id === selectedWalletForCheckout);
+  const dateStr  = now.toLocaleDateString('ar-DZ') + ' ' + now.toLocaleTimeString('ar-DZ');
+
+  const order = {
+    id:          orderID,
+    date:        now.toISOString(),
+    dateStr,
+    customer:    name,
+    phone,
+    items:       checkoutItems,
+    totalDZD,
+    totalUSD,
+    walletID:    selectedWalletForCheckout,
+    walletName:  wallet ? wallet.name : '',
+    txRef,
+    status:      'pending',
+    payStatus:   'pending'
+  };
+
+  const payment = {
+    id:          payID,
+    orderID,
+    date:        now.toISOString(),
+    dateStr,
+    customer:    name,
+    phone,
+    amountDZD:   totalDZD,
+    amountUSD:   totalUSD,
+    walletID:    selectedWalletForCheckout,
+    walletName:  wallet ? wallet.name : '',
+    txRef,
+    status:      'pending'
+  };
+
+  if (!Array.isArray(D.orders))   D.orders   = [];
+  if (!Array.isArray(D.payments)) D.payments = [];
+  D.orders.push(order);
+  D.payments.push(payment);
+  saveData();
+
+  // إيقاف العداد إن كان يعمل
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+
+  const found        = loadData().orders.find(o => o.id === orderID);
+  const displayTotal = activeCur === 'USD' ? '$' + totalUSD : totalDZD.toLocaleString() + ' دج';
+
+  closeModal('checkoutModal');
+
+  document.getElementById('orderDoneBody').innerHTML = `
+    <div style="background:#0d1a10;border:1px solid #2d5a3d;border-radius:10px;padding:15px;margin-top:15px;text-align:right">
+      <div style="display:grid;gap:8px;font-size:14px">
+        <div>
+          <span style="color:#888">رقم الطلب:</span>
+          <strong style="color:var(--gold);font-family:monospace">${orderID}</strong>
+        </div>
+        <div>
+          <span style="color:#888">المجموع:</span>
+          <strong style="color:var(--gold)">${displayTotal}</strong>
+        </div>
+        <div>
+          <span style="color:#888">طريقة الدفع:</span>
+          <strong style="color:#fff">${wallet ? wallet.name : ''}</strong>
+        </div>
+        <div>
+          <span style="color:#888">رقم العملية:</span>
+          <strong style="color:var(--gold);font-family:monospace">${txRef}</strong>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:${found ? '#68d391' : '#fc8181'}">
+      ${found ? '✅ تم حفظ طلبك بنجاح في النظام' : '⚠️ حدث خطأ في حفظ الطلب، تواصل معنا'}
+    </p>
+    <p style="color:#888;font-size:12px;margin-top:6px">
+      <i class="fas fa-clock"></i> سيتم مراجعة طلبك والتأكيد في أقرب وقت ممكن
+    </p>`;
+
+  openModal('orderDoneModal');
+
+  // تفريغ السلة والحالة
+  cart                      = [];
+  checkoutItems             = [];
+  selectedWalletForCheckout = null;
+  updateCartUI();
+
+  if (found) showToast('✅ تم إرسال طلبك بنجاح!');
+  else       showToast('⚠️ حدث خطأ في الحفظ', 'error');
+}
+
+/* ============================================================
+   مساعدات
+============================================================ */
+function openModal(id)  { document.getElementById(id).classList.add('open');    }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  // إذا أُغلقت نافذة الدفع أوقف العداد
+  if (id === 'checkoutModal' && countdownTimer) {
+    clearInterval(countdownTimer);
+    countdownTimer = null;
+  }
+}
+
+function showToast(msg, type = 'success') {
+  const t   = document.getElementById('toast');
+  t.textContent = msg;
+  t.className   = 'toast show' + (type === 'error' ? ' error' : type === 'info' ? ' info' : '');
+  setTimeout(() => t.className = 'toast', 3000);
+}
+</script>
+</body>
+</html>
